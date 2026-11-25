@@ -1,0 +1,25 @@
+# Line endings
+# Text is stored with LF in the repository and checked out in the platform's native format.
+* text=auto
+
+# Files the DOS PC reads as text always need CR LF, also in the working tree.
+*.BAT text eol=crlf
+*.bat text eol=crlf
+*.TXT text eol=crlf
+*.txt text eol=crlf
+*.CFG text eol=crlf
+*.cfg text eol=crlf
+
+# DOS programs, data files and BIOS images: never touch.
+*.COM binary
+*.com binary
+*.EXE binary
+*.exe binary
+*.BIN binary
+*.bin binary
+*.ROM binary
+*.rom binary
+*.IMG binary
+*.img binary
+*.ZIP binary
+*.zip binary
