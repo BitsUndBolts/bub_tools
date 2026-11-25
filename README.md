@@ -16,6 +16,10 @@ helps on the bench belongs here.
 | [fragmap](fragmap/) | FRAGMAP | Colour map of a FAT12/16 disk for DOS: shows where files are split (read-only) |
 | [v2guard](v2guard/) | V2GUARD | Windows 9x: keeps the 3dfx Voodoo2 driver quiet (no start error, no tab) when the card is out |
 | [ioscore](ioscore/) | IOSCORE | Tests and scores an ISA multi-I/O card for DOS: ports, IRQs, chips, mouse, IDE write test |
+| [romdump](romdump/) | ROMDUMP | Reads the BIOS flash chip of an Intel PIIX/PIIX3/PIIX4 board to a file from DOS (read-only) |
+| [ucode](ucode/) | UCODE | Shows CPUID signature, platform ID and the microcode revision the CPU really loaded |
+| [awardkit](awardkit/) | AWARDKIT | Python: take Award 4.51PG BIOS images apart, patch, rebuild, verify with the BIOS's own code in an emulator |
+| [p2bvcore](p2bvcore/) | P2BVCORE | ASUS P2B + Tualatin: root cause and BIOS fix of the "Hardware Monitor found an error" Vcore message |
 
 ## How the repository is organized
 
@@ -34,6 +38,10 @@ bub_tools/
 Conventions:
 - The built binary is committed in `bin/`, because the retro PCs usually have no toolchain.
 - DOS tools use 8.3 file names so they work unchanged on the DOS PC.
+- Python helpers keep upper-case 8.3 names too (`AWARDKIT.PY`); Python cannot `import` them by name, so
+  scripts that reuse one load it with `importlib.machinery.SourceFileLoader`.
+- BIOS images and other copyrighted firmware are not committed; a README names where they are kept and
+  their MD5.
 - A tool that can overwrite data asks for confirmation first and offers a read-only mode
   (verify / dry run) where that makes sense.
 
