@@ -14,10 +14,10 @@ helps on the bench belongs here.
 |--------|------|-------------|
 | [flopimg](flopimg/) | FLOPIMG | Floppy imaging for DOS: read, write, verify and repair bootable disks |
 | [fragmap](fragmap/) | FRAGMAP | Colour map of a FAT12/16 disk for DOS: shows where files are split (read-only) |
-| [v2guard](v2guard/) | V2GUARD | Windows 9x: keeps the 3dfx Voodoo2 driver quiet (no start error, no tab) when the card is out |
-| [ioscore](ioscore/) | IOSCORE | Tests and scores an ISA multi-I/O card for DOS: ports, IRQs, chips, mouse, IDE write test |
-| [romdump](romdump/) | ROMDUMP | Reads the BIOS flash chip of an Intel PIIX/PIIX3/PIIX4 board to a file from DOS (read-only) |
-| [ucode](ucode/) | UCODE | Shows CPUID signature, platform ID and the microcode revision the CPU really loaded |
+| [v2guard](v2guard/) | V2GUARD | Voodoo2 driver guard for Windows 9x: keeps the 3dfx driver quiet (no start error, no tab) when the card is out |
+| [ioscore](ioscore/) | IOSCORE | ISA multi-I/O card test for DOS: ports, IRQs, chips, mouse, IDE write test and a score |
+| [romdump](romdump/) | ROMDUMP | BIOS backup for DOS: reads the flash chip of an Intel PIIX/PIIX3/PIIX4 board to a file (read-only) |
+| [ucode](ucode/) | UCODE | CPU microcode check for DOS: CPUID signature, platform ID and the microcode revision the CPU really loaded |
 | [awardkit](awardkit/) | AWARDKIT | Python: take Award 4.51PG BIOS images apart, patch, rebuild, verify with the BIOS's own code in an emulator |
 | [p2bvcore](p2bvcore/) | P2BVCORE | ASUS P2B + Tualatin: root cause and BIOS fix of the "Hardware Monitor found an error" Vcore message |
 
@@ -29,6 +29,8 @@ instructions and any warnings. Start there.
 ```
 bub_tools/
   README.md        this overview
+  MKLIST.PY        writes BUBTOOLS.JSN from the Tools table and the bin/ folders
+  BUBTOOLS.JSN     the Pigeon live list of the DOS and Windows 9x tools
   <tool>/
     README.md      what the tool does, how to use and build it
     <source>       source code
@@ -47,6 +49,25 @@ Conventions:
 
 ## Adding a tool
 
-1. Create `<tool>/` with the source, a `README.md` and, after building, `bin/`.
-2. Add a row to the table above.
-3. Commit source and binary together.
+1. Create `<tool>/` with the source, a `README.md` (with a `- Platform:` line) and, after building, `bin/`.
+2. Add a row to the table above. Start the description with a short head and a colon
+   (`Floppy imaging for DOS: ...`): the head becomes the tool's note in the Pigeon list.
+3. Run `python MKLIST.PY` to update the Pigeon list `BUBTOOLS.JSN` (below).
+4. Commit source, binary and `BUBTOOLS.JSN` together.
+
+## Get the tools on a DOS PC with the Pigeon
+
+With a [Pigeon 1149](https://pigeon1149.com) on the old PC, every DOS and Windows 9x tool here is one command away -
+no floppy, no download on another PC:
+
+```
+C:\> COO SOURCES+ BUBT https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/BUBTOOLS.JSN
+C:\> COO DIR BUBT:\DOS
+C:\> COO GET BUBT:\DOS\FLOPIMG.COM
+```
+
+The same list is also a folder of the pigeon1149.com list `BUB:` (`BUB:\BUBTOOLS`). The links point to the files on
+`main`, so a new build is there as soon as it is pushed. `BUBTOOLS.JSN` is written by `MKLIST.PY` from the table above
+and each tool's `bin/` folder: run `python MKLIST.PY` after adding, removing or renaming a tool or a file in a `bin/`
+folder, or after changing a description in the table (`python MKLIST.PY --check` says whether the list is up to date).
+A rebuilt binary needs no new list.
