@@ -4,20 +4,20 @@
     "FLOPIMG": {
       "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/flopimg/bin/FLOPIMG.COM",
       "file": "FLOPIMG.COM",
-      "note": "Floppy imaging for DOS"
+      "note": "Floppy imaging"
     },
     "FRAGMAP": {
       "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/fragmap/bin/FRAGMAP.EXE",
       "file": "FRAGMAP.EXE",
-      "note": "Colour map of a FAT12/16 disk for DOS"
+      "note": "Fragmentation map"
     },
     "IOSCORE": {
-      "IOSCORE.COM": {
+      "IOSCORE": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/ioscore/bin/IOSCORE.COM",
         "file": "IOSCORE.COM",
-        "note": "ISA multi-I/O card test for DOS"
+        "note": "ISA I/O card test"
       },
-      "IOSPEED.BIN": {
+      "IOSPEED": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/ioscore/bin/IOSPEED.BIN",
         "file": "IOSPEED.BIN"
       }
@@ -25,32 +25,32 @@
     "ROMDUMP": {
       "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/romdump/bin/ROMDUMP.COM",
       "file": "ROMDUMP.COM",
-      "note": "BIOS backup for DOS"
+      "note": "BIOS backup"
     },
     "UCODE": {
       "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/ucode/bin/UCODE.COM",
       "file": "UCODE.COM",
-      "note": "CPU microcode check for DOS"
+      "note": "CPU microcode check"
     }
   },
   "WIN9X": {
     "V2GUARD": {
-      "README.TXT": {
+      "README": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/v2guard/bin/README.TXT",
         "file": "README.TXT"
       },
-      "REMOVE.BAT": {
+      "REMOVE": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/v2guard/bin/REMOVE.BAT",
         "file": "REMOVE.BAT"
       },
-      "SETUP.BAT": {
+      "SETUP": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/v2guard/bin/SETUP.BAT",
         "file": "SETUP.BAT"
       },
-      "V2GUARD.EXE": {
+      "V2GUARD": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/v2guard/bin/V2GUARD.EXE",
         "file": "V2GUARD.EXE",
-        "note": "Voodoo2 driver guard for Windows 9x"
+        "note": "Voodoo2 guard"
       }
     }
   }

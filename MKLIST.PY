@@ -13,7 +13,8 @@ What goes into the list (nothing to maintain by hand):
 - every tool folder whose bin/ holds a program (.COM, .EXE or .BAT), in the order of the
   table in README.md, in the folder DOS or WIN9X (by the "Platform:" line of the tool's README);
 - a tool with one file in bin/ becomes one link, a tool with several files a folder of them;
-- the note is the tool's description from the README table, shortened to fit a DOS screen;
+- the note is the head of the tool's description in the README table (before the colon), cut to
+  fit COO's DIR line;
 - the links point to the files on main, so a new build is live as soon as it is pushed.
 
 Usage (repository root):
@@ -32,7 +33,10 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "BUBTOOLS.JSN"
 RAW = "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/"
 PROGRAMS = {".COM", ".EXE", ".BAT"}
-NOTE_MAX = 60          # the Pigeon shows "name - note" and cuts it at 60 characters
+# COO DIR shows "name - note" in the rest of its 79-column line: 33 characters, 26 on a .ZIP
+# line (its [ZIP] mark) - longer notes are cut there with "...".
+def room_for(file: str) -> int:
+    return 26 if file.upper().endswith(".ZIP") else 33
 
 
 def table_rows() -> list[tuple[str, str, str]]:
@@ -45,13 +49,14 @@ def table_rows() -> list[tuple[str, str, str]]:
     return rows
 
 
-def short_note(name: str, desc: str) -> str:
-    """The description, made to fit after 'NAME - ' in 60 characters."""
+def short_note(name: str, file: str, desc: str) -> str:
+    """The description's head, made to fit after 'NAME - ' on COO's DIR line."""
     desc = re.sub(r"\s*\([^)]*\)", "", desc)            # drop "(...)" asides
     desc = desc.replace("`", "").strip()
-    room = NOTE_MAX - len(name) - len(" - ")
+    room = room_for(file) - len(name) - len(" - ")
     head, sep, _ = desc.partition(": ")
-    if sep and 12 <= len(head) <= room:                 # "Floppy imaging for DOS: read, ..." -> the head
+    head = re.sub(r" for (DOS|Windows 9x|Windows 95/98/ME)$", "", head)   # the folder says it
+    if sep and len(head) <= room:                       # "Floppy imaging for DOS: read, ..." -> "Floppy imaging"
         return head
     if len(desc) <= room:
         return desc
@@ -76,18 +81,20 @@ def build() -> dict:
         files = sorted(p for p in bindir.iterdir() if p.is_file())
         if not any(p.suffix.upper() in PROGRAMS for p in files):
             continue                                    # no DOS/Win9x program (e.g. a BIOS module)
-        note = short_note(name, desc)
         lst = out.setdefault(platform(folder), {})
         if len(files) == 1:
             f = files[0]
-            lst[name] = {"url": RAW + f"{folder}/bin/{f.name}", "file": f.name.upper(), "note": note}
+            lst[name] = {"url": RAW + f"{folder}/bin/{f.name}", "file": f.name.upper(),
+                         "note": short_note(name, f.name, desc)}
         else:
             sub = {}
+            stems = [f.stem.upper() for f in files]
             for f in files:
+                key = f.stem.upper() if stems.count(f.stem.upper()) == 1 else f.name.upper()
                 entry = {"url": RAW + f"{folder}/bin/{f.name}", "file": f.name.upper()}
                 if f.stem.upper() == name.upper():
-                    entry["note"] = short_note(f.name.upper(), desc)
-                sub[f.name.upper()] = entry
+                    entry["note"] = short_note(key, f.name, desc)
+                sub[key] = entry
             lst[name] = sub
     if len(out) == 1:
         sys.exit("MKLIST: no tools found - is README.md's table still there?")
