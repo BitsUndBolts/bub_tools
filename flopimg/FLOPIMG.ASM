@@ -1,6 +1,7 @@
 ; FLOPIMG.COM 1.0 - raw floppy image tool for DOS
 ;   FLOPIMG image /read | /write | /verify | /repair  [/B]
 org 100h
+cpu 8086
 %macro jcxzn 1
   jcxz %%y
   jmp short %%n
