@@ -30,33 +30,8 @@ The letters follow the **BIOS** order, not DOS: with "swap floppy drives" on in 
 
 ## The screen
 
-```
- BOOTVIEW 1.0  │  Drive B: = BIOS drive 01h  │  1.44 MB 3.5" floppy drive
- Map: █ IO.SYS  █ MSDOS.SYS  █ COMMAND.COM  ░ data
- ██▓█▓█▓█▓██▓█▓█▓█▓██▓█▓█▓█▓█▓█▓█▓█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
- BFAT 1    FAT 2    ROOT DIR      DATA AREA
- Sector 0 (CHS 0/0/1)  Boot sector
- The BIOS loads this one sector to 0000:7C00 and runs it. Holds the BPB.
-── Boot sector - sector 0 of drive B: ──────────────────────────────────────────
- Jump          EB 3C 90 -> code at 3Eh   Heads         2
- OEM name      MSDOS5.0                  Hidden sect.  0
- Bytes/sector  512                       Drive number  A: (00h)
- Sect./cluster 1 (512 bytes)             Serial number 234C-19EA
- Reserved      1                         Volume label  BOOTB
- FAT copies    2                         FS type text  FAT12
- Root entries  224                       Boot files    IO.SYS MSDOS.SYS
- Total sectors 2880 = 1440 KB            Signature     55 AA = valid
- Media byte    F0h 3.5" 1.44 MB          Boot code by  MS-DOS 4.0 - 6.22
- Sectors/FAT   9                         Drive from    byte 24h - BIOS ignored
- Sect./track   18                        System files  OK: 1st and 2nd entry
-── Drive number ────────────────────────────────────────────────────────────────
- The BIOS drive this boot code reads from: A: (00h), B: (01h), C: (80h). FORMAT
- writes A: (00h) on every floppy - also when it formats drive B:.
- The boot code ignores the BIOS and loads DOS from the drive in byte 24h:
- A: (00h). Started from B: (01h) it would load DOS from A: (00h). "Swap floppy
- drives" makes this drive A: and it boots.
- ←→ Map  ↑↓ Field  PgUp/PgDn Area  H Hex  A-D Drive  Esc Quit
-```
+![BOOTVIEW on drive B: (BIOS drive 01h): the disk map with IO.SYS, MSDOS.SYS and COMMAND.COM, every boot sector field with "Drive number A: (00h)" selected, and the explanation below it](img/bootview-dos622-floppy-in-b.png)
+
 (a 1.44 MB disk formatted with `FORMAT B: /S` under MS-DOS 6.22, on an Octek FOX II 286)
 
 - **Disk map**: boot sector, FAT copies, root directory, one cell per sector, then the data area
@@ -79,6 +54,8 @@ The letters follow the **BIOS** order, not DOS: with "swap floppy drives" on in 
   magenta, the selected field inverse (the "Drive from" field marks the instruction it found).
 - **Tab** (hard disks) switches between the partition boot sector and the MBR with its partition table.
 - **A**-**D** switch drives; pressing the current letter reads the disk again (after changing the floppy).
+
+![BOOTVIEW hex view of the boot sector, bytes 0100h to 01FFh, with MOV DL,[7C24] (8A 16 24 7C) at offset 142h highlighted](img/bootview-hex-mov-dl-7c24.png)
 
 ## Changing the drive byte (/W)
 

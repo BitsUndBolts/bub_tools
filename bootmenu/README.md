@@ -26,24 +26,7 @@ BOOTMENU /?     help
 
 ## The menu
 
-```
- BOOTMENU 1.0  │  boot menu in the MBR of C:  │  Bits und Bolts
-
-  Start from:
-
-   C   Hard disk C: as usual (the original MBR code)
-
-   A   Floppy A:   BIOS drive 00h   not present
-
-   B   Floppy B:   BIOS drive 01h   1.44 MB
-       started with DL = 01h, like a BIOS that could boot from B:
-
-   S   Floppy B: with the drive swap in software
-       a 1 KB INT 13h hook makes the B: drive BIOS drive 00h (A: becomes 01h),
-       like "Swap floppy drives" in the BIOS setup
-
-  Press C, A, B or S.
-```
+![BOOTMENU 1.0: Start from C (hard disk as usual), A (floppy A:, BIOS drive 00h, here not present), B (floppy B:, BIOS drive 01h, started with DL = 01h) or S (floppy B: with the drive swap in software)](img/bootmenu-menu.png)
 
 - **C** runs the original MBR code (saved in sector 1) with DL = 80h - the normal start.
 - **A** / **B** read sector 0 of the floppy (BIOS drive 00h / 01h) to 0000:7C00 and start it with DL = that drive.
@@ -65,6 +48,11 @@ It is started with DL = B: (01h).
 
 Press any key to start it, Esc = back to the menu.
 ```
+
+With a drive byte of 01h the boot sector and the start drive agree, and the boot gets one step further, as far as
+IO.SYS (which then wants A: for the rest of DOS, see [BOOTFIX](../bootfix/)):
+
+![The same screen for a disk with drive byte 01h: "The drive byte matches the drive it starts as: it should boot", followed by "Starting MS-DOS..."](img/bootmenu-b-byte01-starting-ms-dos.png)
 
 The drive source is found the same way as in [BOOTVIEW](../bootview/): `MOV [7C24],DL` / `MOV [BP+24],DL`
 (uses the BIOS drive) or `MOV DL,[7C24]` / `MOV DL,[BP+24]` (uses the byte). The cursor is left below this text,

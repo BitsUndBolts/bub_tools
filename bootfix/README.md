@@ -10,6 +10,7 @@ Made for the Bits und Bolts video *"Why you cannot boot from drive B:"*. Use it 
 - Floppies: FAT12 boot floppies made by `FORMAT /S` or `SYS` of **MS-DOS 6.22** (boot sector and IO.SYS are
   recognised by their bytes; MS-DOS 4.0 - 6.x with the same code should work, anything else is refused)
 - Binary: [`bin/BOOTFIX.COM`](bin/BOOTFIX.COM), source: [`BOOTFIX.ASM`](BOOTFIX.ASM), tests: [`BFTEST.PY`](BFTEST.PY)
+- For a disk image instead of a real floppy: [`BFIMAGE.PY`](BFIMAGE.PY) (Python 3, see [below](#disk-images))
 
 ## Usage
 
@@ -50,6 +51,21 @@ BOOTVIEW still shows "A: (00h)" - but its "Drive from" line now says "the BIOS (
 
 IO.SYS is found through the root directory (it must be the first entry, as the boot sector requires) and its
 FAT12 cluster chain; the two bytes may sit in two different sectors.
+
+## Disk images
+
+[`BFIMAGE.PY`](BFIMAGE.PY) makes the same two patches in a 1.44 MB disk image, for example one made with
+[FLOPIMG](../flopimg/), so the disk can be written patched:
+
+```
+python BFIMAGE.PY DISK.IMG                  show the state
+python BFIMAGE.PY DISK.IMG PATCHED.IMG      write a patched copy
+python BFIMAGE.PY PATCHED.IMG ORIG.IMG --undo
+```
+
+It contains no DOS code. It checks the image's IO.SYS against the SHA-256 of the MS-DOS 6.22 IO.SYS
+(`e443d6fb...2d75`, 40,774 bytes), writes the same bytes as `BOOTFIX.COM` (checked byte for byte on the test disk)
+and never writes the input file.
 
 ## Exit codes
 
