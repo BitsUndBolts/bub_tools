@@ -14,6 +14,9 @@ helps on the bench belongs here.
 |--------|------|-------------|
 | [flopimg](flopimg/) | FLOPIMG | Floppy imaging for DOS: read, write, verify and repair bootable disks |
 | [fragmap](fragmap/) | FRAGMAP | Fragmentation map for DOS: a colour map of a FAT12/16 disk that shows where files are split (read-only) |
+| [bootview](bootview/) | BOOTVIEW | Boot sector viewer: shows and explains a floppy or hard disk boot sector and where its boot code takes the drive from |
+| [bootmenu](bootmenu/) | BOOTMENU | MBR boot menu: hold Shift at start-up to boot C:, A:, B: or B: with a software drive swap |
+| [bootfix](bootfix/) | BOOTFIX | Drive B boot fix: lets an MS-DOS 6.22 boot floppy start DOS from A: or B: |
 | [v2guard](v2guard/) | V2GUARD | Voodoo2 guard for Windows 9x: keeps the 3dfx driver quiet (no start error, no tab) when the card is out |
 | [ioscore](ioscore/) | IOSCORE | ISA I/O card test for DOS: ports, IRQs, chips, mouse and an IDE write test, with a score out of 100 |
 | [romdump](romdump/) | ROMDUMP | BIOS backup for DOS: reads the flash chip of an Intel PIIX/PIIX3/PIIX4 board to a file (read-only) |

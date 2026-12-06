@@ -11,6 +11,21 @@
       "file": "FRAGMAP.EXE",
       "note": "Fragmentation map"
     },
+    "BOOTVIEW": {
+      "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/bootview/bin/BOOTVIEW.COM",
+      "file": "BOOTVIEW.COM",
+      "note": "Boot sector viewer"
+    },
+    "BOOTMENU": {
+      "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/bootmenu/bin/BOOTMENU.COM",
+      "file": "BOOTMENU.COM",
+      "note": "MBR boot menu"
+    },
+    "BOOTFIX": {
+      "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/bootfix/bin/BOOTFIX.COM",
+      "file": "BOOTFIX.COM",
+      "note": "Drive B boot fix"
+    },
     "IOSCORE": {
       "IOSCORE": {
         "url": "https://raw.githubusercontent.com/BitsUndBolts/bub_tools/main/ioscore/bin/IOSCORE.COM",
